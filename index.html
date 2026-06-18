@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexCore Solutions — Enterprise Technology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0B1F3A;
+      --navy-mid: #1A3558;
+      --blue: #1D6FA4;
+      --blue-light: #E8F3FB;
+      --gold: #C9A84C;
+      --gold-light: #F9F3E6;
+      --gray-50: #F7F8FA;
+      --gray-100: #EEF0F4;
+      --gray-300: #C4C9D4;
+      --gray-500: #7A8394;
+      --gray-700: #3E4554;
+      --white: #FFFFFF;
+      --text-main: #0B1F3A;
+      --text-muted: #5C6475;
+      --radius: 6px;
+      --radius-lg: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark span {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: var(--radius);
+      font-weight: 500 !important;
+      font-size: 14px !important;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--navy-mid) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 100px 6% 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 52px;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+    }
+
+    .stat-card.accent { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.25); }
+
+    .stat-number {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-card.accent .stat-number { color: var(--gold); }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .stat-card-wide {
+      grid-column: span 2;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.7);
+      border-radius: 4px;
+      font-size: 11px;
+      padding: 4px 10px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .trust-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      white-space: nowrap;
+    }
+
+    /* LOGOS BAR */
+    .logos-bar {
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-100);
+      padding: 28px 6%;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      overflow: hidden;
+    }
+
+    .logos-bar-label {
+      font-size: 12px;
+      color: var(--gray-500);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .logos-list {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .logo-item {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-300);
+      letter-spacing: -0.3px;
+    }
+
+    /* SERVICES */
+    .section {
+      padding: 88px 6%;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      max-width: 520px;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 52px;
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 24px rgba(29,111,164,0.08);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .service-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* HOW IT WORKS */
+    .steps-section {
+      background: var(--navy);
+      padding: 88px 6%;
+    }
+
+    .steps-section .section-eyebrow { color: var(--gold); }
+    .steps-section .section-title { color: var(--white); max-width: 480px; }
+    .steps-section .section-sub { color: rgba(255,255,255,0.6); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 52px;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .step {
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201,168,76,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 0 auto 20px;
+      background: var(--navy);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .avatar.blue { background: var(--blue-light); color: var(--blue); }
+    .avatar.gold { background: var(--gold-light); color: #8C6A1A; }
+    .avatar.navy { background: rgba(11,31,58,0.08); color: var(--navy); }
+
+    .author-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .author-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 88px 6%;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .cta-section p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      padding: 52px 6% 36px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 280px;
+    }
+
+    .footer-col h5 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--navy); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--gray-100);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-size: 13px;
+      color: var(--gray-500);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--navy); }
+
+    /* DIVIDER */
+    .divider-line {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark"><span>NC</span></div>
+    <span class="logo-text">NexCore Solutions</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">Enterprise Technology Partner</span>
+    <h1>Built for <em>scale.</em><br>Designed for results.</h1>
+    <p class="hero-desc">NexCore delivers enterprise-grade IT consulting, cloud infrastructure, and digital transformation — helping organizations operate with clarity and confidence.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="stat-card accent">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Client satisfaction rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">12+</div>
+      <div class="stat-label">Years in enterprise IT</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">340+</div>
+      <div class="stat-label">Projects delivered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">60+</div>
+      <div class="stat-label">Expert consultants</div>
+    </div>
+    <div class="stat-card-wide">
+      <span class="trust-label">Trusted by</span>
+      <div class="badge-row">
+        <span class="badge">Fortune 500</span>
+        <span class="badge">Healthcare</span>
+        <span class="badge">Finance</span>
+        <span class="badge">Government</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="logos-bar">
+  <span class="logos-bar-label">Trusted by</span>
+  <div class="logos-list">
+    <span class="logo-item">Meridian Corp</span>
+    <span class="logo-item">Arctus Health</span>
+    <span class="logo-item">Vestara Bank</span>
+    <span class="logo-item">Orion Federal</span>
+    <span class="logo-item">Dalton Group</span>
+    <span class="logo-item">Crestfield Inc</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-eyebrow">What We Do</div>
+  <div class="section-title">Solutions that move your business forward</div>
+  <div class="section-sub">We combine deep technical expertise with strategic thinking to solve the challenges that matter most.</div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+      </div>
+      <h3>Cloud Infrastructure</h3>
+      <p>Design, migrate, and manage secure cloud environments across AWS, Azure, and GCP — optimized for cost and performance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Cybersecurity</h3>
+      <p>Enterprise-level threat protection, compliance frameworks, and incident response — protecting your most critical assets.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <h3>Digital Transformation</h3>
+      <p>Rearchitect outdated systems into agile, data-driven platforms that enable faster decisions and better outcomes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <h3>Data & Analytics</h3>
+      <p>Build pipelines, dashboards, and AI-powered models that turn raw data into actionable business intelligence.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <h3>Managed IT Services</h3>
+      <p>Round-the-clock monitoring, help desk, and proactive maintenance so your team stays focused on the business.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>IT Strategy & Consulting</h3>
+      <p>Roadmaps, vendor assessments, and technology governance aligned to your three- and five-year business objectives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS / HOW IT WORKS -->
+<section class="steps-section" id="process">
+  <div class="section-eyebrow">Our Process</div>
+  <div class="section-title">From first call to full delivery</div>
+  <div class="section-sub">A clear, repeatable engagement model that reduces risk and builds confidence at every stage.</div>
+
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Discovery</h4>
+      <p>We audit your current state, understand your goals, and map gaps to opportunity.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Strategy</h4>
+      <p>A tailored roadmap with phased milestones, resource plans, and measurable KPIs.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Delivery</h4>
+      <p>Agile execution with weekly reviews and transparent reporting throughout.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Support</h4>
+      <p>Post-project stabilization and ongoing managed services to sustain results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="section-eyebrow">Client Stories</div>
+  <div class="section-title">What our clients say</div>
+  <div class="divider-line"></div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"NexCore completely overhauled our cloud setup in 90 days. The savings and the stability improvement were beyond what we expected."</p>
+      <div class="testimonial-author">
+        <div class="avatar blue">RK</div>
+        <div>
+          <div class="author-name">Ravi Kumar</div>
+          <div class="author-role">CTO, Meridian Corp</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Their cybersecurity team helped us achieve HIPAA compliance ahead of schedule. Communication was clear and professional throughout."</p>
+      <div class="testimonial-author">
+        <div class="avatar gold">SP</div>
+        <div>
+          <div class="author-name">Sarah Patel</div>
+          <div class="author-role">VP Operations, Arctus Health</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The analytics platform they built gives us real-time visibility we never had before. Decision-making at our executive level has genuinely improved."</p>
+      <div class="testimonial-author">
+        <div class="avatar navy">JM</div>
+        <div>
+          <div class="author-name">James Miller</div>
+          <div class="author-role">Director of IT, Vestara Bank</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to transform your technology?</h2>
+  <p>Book a free 30-minute consultation with one of our senior consultants and get a clear next step.</p>
+  <div class="cta-actions">
+    <a href="#" class="btn-primary">Schedule a Free Call</a>
+    <a href="mailto:hello@nexcore.com" class="btn-outline">Email Us Directly</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-mark"><span>NC</span></div>
+        <span class="logo-text">NexCore Solutions</span>
+      </a>
+      <p>Enterprise technology consulting for organizations that need reliability, security, and results they can measure.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Cloud Infrastructure</a></li>
+        <li><a href="#">Cybersecurity</a></li>
+        <li><a href="#">Digital Transformation</a></li>
+        <li><a href="#">Data & Analytics</a></li>
+        <li><a href="#">Managed IT</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">Get a Quote</a></li>
+        <li><a href="#">Support Portal</a></li>
+        <li><a href="#">hello@nexcore.com</a></li>
+        <li><a href="#">+1 (800) 639-2673</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NexCore Solutions. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Preferences</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
